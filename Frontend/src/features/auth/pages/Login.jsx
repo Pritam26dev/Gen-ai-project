@@ -1,10 +1,19 @@
 import { Link } from "react-router-dom";
 import "./auth.form.scss";
+import { useState } from "react";
 
 const Login = () => {
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const{loading,handleLogin}=useAuth()
+  const[email,setEmail]=useState("")
+  const[password,setPassword]=useState("")
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    handleLogin({email,password})
   };
+
+  if(loading){
+    return (<main><h1>Loading...........</h1></main>)
+  }
 
   return (
     <main>
@@ -14,12 +23,16 @@ const Login = () => {
         <form onSubmit={handleSubmit}>
           <div className="input-group">
             <label htmlFor="email">Email</label>
-            <input type="email" id="email" name="email" />
+            <input
+              onChange={(e)=>{setEmail(e.target.value)}}
+             type="email" id="email" name="email" />
           </div>
 
           <div className="input-group">
             <label htmlFor="password">Password</label>
-            <input type="password" id="password" name="password" />
+            <input
+              onChange={(e)=>{setPassword(e.target.value)}}
+            type="password" id="password" name="password" placeholder="Enter password" />
           </div>
 
           <button className="button primary-button">
